@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light dark;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --page: #f5f5f7;
+  --card: #ffffff;
+  --line: #d2d2d7;
+  --accent: #0a7d33;
+  --danger: #c4281c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --page: #000000;
+    --card: #1c1c1e;
+    --line: #3a3a3c;
+    --accent: #30d158;
+    --danger: #ff6961;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--page);
+  color: var(--text);
+  font: 17px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--card);
+}
+
+h1 { margin: 0 0 4px; font-size: 22px; font-weight: 700; }
+p { margin: 0 0 16px; }
+.muted { color: var(--muted); font-size: 15px; }
+.error { color: var(--danger); font-size: 15px; }
+
+label { display: block; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
+button:disabled { opacity: 0.5; cursor: default; }
+@media (prefers-color-scheme: dark) { button { color: #000000; } button.secondary { color: var(--text); } }
+
+dl { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; }
+dt { color: var(--muted); font-size: 13px; }
+dd { margin: 0 0 8px; overflow-wrap: anywhere; }
+dd:last-child { margin-bottom: 0; }
+
+[hidden] { display: none !important; }

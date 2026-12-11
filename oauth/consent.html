@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<!-- Nur eigene Dateien, und Daten gehen nur an das eigene Supabase-Projekt. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://pnmpfmbliyehlqwwwmds.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Sergeant Time: Claude freigeben</title>
+<link rel="stylesheet" href="consent.css">
+</head>
+<body>
+<main>
+  <h1>Sergeant Time</h1>
+
+  <section id="loading">
+    <p class="muted">Einen Moment …</p>
+  </section>
+
+  <section id="sign-in" hidden>
+    <p class="muted">Melde dich an, um Claude den Zugriff auf deine Zeiterfassung zu geben.</p>
+    <form id="sign-in-form">
+      <label>E-Mail-Adresse
+        <input id="email" type="email" autocomplete="username" required>
+      </label>
+      <label>Passwort
+        <input id="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p id="sign-in-error" class="error" hidden></p>
+      <button id="sign-in-button" type="submit">Anmelden</button>
+    </form>
+  </section>
+
+  <section id="consent" hidden>
+    <p>Soll <strong id="client-name"></strong> auf deine Zeiterfassung zugreifen?</p>
+    <dl>
+      <dt>Angemeldet als</dt><dd id="user-email"></dd>
+      <dt>Die Antwort geht an</dt><dd id="redirect"></dd>
+    </dl>
+    <p class="muted">Claude kann damit Kunden, Projekte, Einträge und Timer lesen und ändern, mit deinen Rechten. Den Zugriff kannst du in Claude jederzeit wieder trennen.</p>
+    <p id="consent-error" class="error" hidden></p>
+    <button id="approve" type="button">Zugriff erlauben</button>
+    <button id="deny" type="button" class="secondary">Ablehnen</button>
+  </section>
+
+  <section id="refused" hidden>
+    <p class="error">Diese Anfrage kommt nicht von Claude.</p>
+    <dl>
+      <dt>Name laut Anfrage</dt><dd id="refused-name"></dd>
+      <dt>Die Antwort ginge an</dt><dd id="refused-redirect"></dd>
+    </dl>
+    <p class="muted">Diese Seite gibt nur Claude frei. Es wurde kein Zugriff erteilt. Wenn du das nicht selbst ausgelöst hast, kannst du das Fenster schließen.</p>
+  </section>
+
+  <section id="message" hidden>
+    <p id="message-text"></p>
+  </section>
+</main>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="allowlist.js"></script>
+<script src="consent.js"></script>
+</body>
+</html>
